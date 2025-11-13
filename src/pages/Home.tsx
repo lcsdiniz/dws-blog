@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Card from "../components/ui/Card";
 import SwapVert from "../components/ui/icons/SwapVert";
-import FilterIcon from "../components/ui/icons/FilterIcon";
+import Filters from "../components/layout/Filters";
+import Posts from "../components/layout/Posts";
 
 export default function Home() {
   const [sortOption, setSortOption] = useState("Newest");
@@ -36,45 +36,9 @@ export default function Home() {
       </div>
 
       <div className="grid grid-cols-4 gap-[24px]">
-        <div className="bg-gray-100 p-[16px] col-span-1 rounded-[16px] shadow-[0px_3px_18.1px_0px_#5B7BC14A]">
-          <h2 className="flex items-center gap-[8px] font-semibold text-[24px]">
-            <FilterIcon />
-            Filters
-          </h2>
+        <Filters />
 
-          <div className="flex flex-col">
-            <h3>Category</h3>
-            <button className="py-[12px] text-[14px] text-left border-b-[1px] border-b-gray-200">
-              Category 1
-            </button>
-            <button className="py-[12px] text-[14px] text-left border-b-[1px] border-b-gray-200">
-              Category 2
-            </button>
-          </div>
-
-          <div className="flex flex-col">
-            <h3>Authors</h3>
-            <button className="py-[12px] text-[14px] text-left border-b-[1px] border-b-gray-200">
-              Category 1
-            </button>
-            <button className="py-[12px] text-[14px] text-left border-b-[1px] border-b-gray-200">
-              Category 2
-            </button>
-          </div>
-        
-          <button className="bg-pink-600 text-gray-100 p-[12px] rounded-[42px] w-full font-semibold text-base">Apply filters</button>
-        </div>
-
-        <div className="col-span-3">
-          <div className="grid grid-cols-3 gap-[24px]">
-            <Card />
-            <Card />
-            <Card />
-            <Card />
-            <Card />
-            <Card />
-          </div>
-        </div>
+        <Posts />
       </div>
     </div>
   );

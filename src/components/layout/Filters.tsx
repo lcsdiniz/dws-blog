@@ -39,55 +39,41 @@ export default function Filters() {
   }
 
   return (
-    <div className="bg-gray-100 p-[16px] gap-4 col-span-1 rounded-[16px] shadow-[0px_3px_18.1px_0px_#5B7BC14A]">
-      <h2 className="flex items-center gap-[8px] font-semibold text-[24px]">
+    <div className="filters">
+      <h2 className="filters__title">
         <FilterIcon />
         Filters
       </h2>
 
-      <div className="flex flex-col">
-        <h3 className="font-semibold text-base">Category</h3>
-        {categories.map(({ id, isSelected }: FilterItem) => (
+      <div className="filters__group">
+        <h3>Category</h3>
+
+        {categories.map(({ id, isSelected }) => (
           <button
             key={id}
-            className={`
-              w-full py-[12px] text-left text-[14px] transition-all mb-1.5
-              ${
-                isSelected
-                  ? "rounded-md border border-teal-600 text-teal-600 font-semibold"
-                  : "border-b border-gray-200 rounded-t-md hover:bg-teal-100 hover:border-b-teal-600"
-              }
-           `}
+            className={`filters__item ${isSelected ? "is-selected" : ""}`}
             onClick={() => handleSelectCategory(id)}
           >
-            <span className="ml-2">Category {id + 1}</span>
+            Category {id + 1}
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col">
-        <h3 className="font-semibold text-base">Authors</h3>
-        {authors.map(({ id, isSelected }: FilterItem) => (
+      <div className="filters__group">
+        <h3>Authors</h3>
+
+        {authors.map(({ id, isSelected }) => (
           <button
             key={id}
-            className={`
-              w-full py-[12px] text-left text-[14px] transition-all mb-1.5
-              ${
-                isSelected
-                  ? "rounded-md border border-teal-600 text-teal-600 font-semibold"
-                  : "border-b border-gray-200 rounded-t-md hover:bg-teal-100 hover:border-b-teal-600"
-              }
-           `}
+            className={`filters__item ${isSelected ? "is-selected" : ""}`}
             onClick={() => handleSelectAuthor(id)}
           >
-            <span className="ml-2">Author Lastname {id + 1}</span>
+            Author Lastname {id + 1}
           </button>
         ))}
       </div>
 
-      <button className="bg-pink-600 text-gray-100 p-[12px] rounded-[42px] w-full font-semibold text-base">
-        Apply filters
-      </button>
+      <button className="filters__btn w-full">Apply filters</button>
     </div>
   );
 }

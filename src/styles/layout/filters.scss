@@ -1,0 +1,79 @@
+@use '../core/variables' as vars;
+
+.filters {
+  background-color: vars.$gray-100;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0px 3px 18px rgba(91, 123, 193, 0.29);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: vars.$navy-900;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: vars.$navy-900;
+
+      margin-bottom: 4px;
+    }
+  }
+
+  &__item {
+    padding: 12px;
+    font-size: 14px;
+    text-align: left;
+
+    border: 0;
+    border-bottom: 1px solid vars.$gray-200;
+    background: none;
+    border-radius: 4px 4px 0 0;
+
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: vars.$teal-100;
+      border-bottom-color: vars.$teal-600;
+    }
+
+    &.is-selected {
+      border: 1px solid vars.$teal-600;
+      border-radius: 8px;
+      color: vars.$teal-600;
+      font-weight: 600;
+    }
+  }
+
+  &__btn {
+    background-color: vars.$pink-600;
+    color: white;
+
+    padding: 12px;
+    border-radius: 42px;
+
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+
+    transition: background 0.2s;
+
+    &:hover {
+      background-color: vars.$pink-700;
+    }
+  }
+}

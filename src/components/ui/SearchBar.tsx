@@ -1,5 +1,4 @@
 import { SearchIcon } from "./icons/SearchIcon";
-import "../../styles/ui/_searchbar.scss";
 
 export default function SearchBar() {
   return (

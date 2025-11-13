@@ -1,9 +1,9 @@
-@import './variables';
+@use './variables' as vars;
 
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
 
 body {
-  font-family: $font-sans;
+  font-family: vars.$font-sans;
   background-color: white;
-  color: $gray-700;
+  color: vars.$gray-700;
 }

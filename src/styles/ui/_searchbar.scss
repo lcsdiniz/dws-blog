@@ -1,8 +1,10 @@
+@use '../core/variables' as vars;
+
 .search-bar {
   display: flex;
   align-items: center;
 
-  background-color: var(--color-gray-100);
+  background-color: vars.$gray-100;
   padding: 8px 8px 8px 16px;
   gap: 8px;
 
@@ -27,7 +29,7 @@
     align-items: center;
     justify-content: center;
 
-    background-color: var(--color-navy-900);
+    background-color: vars.$navy-900;
     border-radius: 999px;
   }
 }

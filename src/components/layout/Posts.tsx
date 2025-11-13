@@ -17,12 +17,13 @@ export default function Posts() {
           {POSTS.map(({ id, date, lastname, title, description, categories }) => (
             <Card
               key={id}
+              id={id}
               date={date}
               lastname={lastname}
               title={title}
               description={description}
               categories={categories}
-              />
+            />
           ))}
         </div>
       </div>

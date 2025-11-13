@@ -1,1 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-navy-900: #020318;
+  --color-navy-700: #0B0E3A;
+  --color-navy-500: #2C498A;
+
+  --color-teal-500: #00BFC1;
+  --color-teal-600: #0095C1;
+  --color-teal-700: #006C6E;
+
+  --color-pink-400: #EF4C84;
+  --color-pink-600: #8C1038;
+  --color-pink-700: #8C1038;
+
+  --color-blue-400: #5B7BC1;
+  --color-blue-600: #2C498A;
+  --color-blue-700: #006C8A;
+
+  --color-gray-100: #F0F0F2;
+  --color-gray-200: #E0E2E6;
+  --color-gray-300: #C0C2C8;
+  --color-gray-400: #9EA0A5;
+  --color-gray-500: #7F8185;
+  --color-gray-600: #5E5F63;
+  --color-gray-700: #202122;
+
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  cursor: pointer;
+}
+
+[role="button"],
+a[href],
+select {
+  cursor: pointer;
+}

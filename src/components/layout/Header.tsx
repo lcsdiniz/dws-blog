@@ -1,8 +1,9 @@
 import SearchBar from "../ui/SearchBar";
+import "../../styles/layout/_header.scss";
 
 export default function Header() {
   return (
-    <header className="bg-gray-100 flex justify-between items-center p-7 h-88px border-b-[1px] border-b-gray-300">
+    <header>
       <div>
         <img src="/dws-logo.svg" alt="Logo" />
       </div>

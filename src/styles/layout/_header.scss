@@ -1,0 +1,15 @@
+header {
+  background-color: var(--color-gray-100);
+  border-bottom: 1px solid var(--color-gray-300);
+  height: 88px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 28px;
+
+  img {
+    display: block;
+  }
+}

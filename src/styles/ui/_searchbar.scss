@@ -1,0 +1,33 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+
+  background-color: var(--color-gray-100);
+  padding: 8px 8px 8px 16px;
+  gap: 8px;
+
+  min-width: 536px;
+  border-radius: 999px;
+  box-shadow: 0px 3px 18.1px rgba(91, 123, 193, 0.29);
+
+  input {
+    flex: 1;
+    height: 100%;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    background: transparent;
+  }
+
+  .search-button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-navy-900);
+    border-radius: 999px;
+  }
+}

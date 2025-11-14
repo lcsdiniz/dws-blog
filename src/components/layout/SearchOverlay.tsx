@@ -1,16 +1,22 @@
 import { useRef, useEffect, useState } from "react";
 import ArrowLeft from "../ui/icons/ArrowLeft";
 import Close from "../ui/icons/Close";
+import type { Category } from "../../types/category";
+import { CategoriesAPI } from "../../api/category";
 
 
 interface SearchOverlayProps {
-  categories: string[];
-  onClose: () => void;
+  readonly onClose: () => void;
 }
 
-export default function SearchOverlay({ categories, onClose }: SearchOverlayProps) {
+export default function SearchOverlay({ onClose }: SearchOverlayProps) {
+  const [categories, setCategories] = useState<Category[]>([]);
   const [value, setValue] = useState("");
   const overlayRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    CategoriesAPI.getAll().then(setCategories).catch(console.error);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -30,7 +36,7 @@ export default function SearchOverlay({ categories, onClose }: SearchOverlayProp
 
   return (
     <div className="mobile-search-overlay">
-      <div className="mobile-search-overlay__backdrop" onClick={onClose} />
+      <button className="mobile-search-overlay__backdrop" onClick={onClose} />
 
       <div className="mobile-search-overlay__content" ref={overlayRef}>
         <div className="mobile-search-overlay__header">
@@ -48,8 +54,8 @@ export default function SearchOverlay({ categories, onClose }: SearchOverlayProp
         </div>
 
         <ul className="mobile-search-overlay__categories">
-          {categories.map((cat) => (
-            <li key={cat}>{cat}</li>
+          {categories.map((category) => (
+            <li key={category.id}>{category.name}</li>
           ))}
         </ul>
       </div>

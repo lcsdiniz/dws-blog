@@ -1,15 +1,23 @@
 import { useState, useRef, useEffect } from "react";
 import ArrowDown from "./icons/ArrowDown";
 import Close from "./icons/Close";
+import type { Category } from "../../types/category";
+import type { Author } from "../../types/author";
+
 
 interface DropdownButtonProps {
   readonly label: string;
-  readonly items: string[];
+  readonly items: Category[] | Author[];
+}
+
+interface DropdownItem {
+  id: string;
+  name: string;
 }
 
 export default function DropdownButton({ label, items }: DropdownButtonProps) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<DropdownItem[]>([]);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -27,11 +35,14 @@ export default function DropdownButton({ label, items }: DropdownButtonProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  function toggleItem(item: string) {
+  function toggleItem(item: DropdownItem) {
     setSelected((prev) =>
-      prev.includes(item) ? prev.filter((v) => v !== item) : [...prev, item]
+      prev.some((v) => v.id === item.id)
+        ? prev.filter((v) => v.id !== item.id)
+        : [...prev, item]
     );
   }
+
 
   function clearSelection() {
     setSelected([]);
@@ -43,18 +54,20 @@ export default function DropdownButton({ label, items }: DropdownButtonProps) {
         className="dropdown__btn"
         onClick={() => setOpen((isOpen) => !isOpen)}
       >
-        {selected.length > 0 ? selected.join(", ") : label}
+        {selected.length > 0 ? selected.map(item => item.name).join(", ") : label}
 
         {selected.length > 0 ? (
-          <span
+          <button
             className="dropdown__clear"
             onClick={(e) => {
               e.stopPropagation();
               clearSelection();
             }}
+            type="button"
+            aria-label="Clear selection"
           >
             <Close />
-          </span>
+          </button>
         ) : (
           <ArrowDown />
         )}
@@ -63,16 +76,15 @@ export default function DropdownButton({ label, items }: DropdownButtonProps) {
       {open && (
         <ul className="dropdown__list">
           {items.map((item) => (
-            <li
-              key={item}
+            <button
+              key={item.id}
               className={`dropdown__item ${
-                selected.includes(item) ? "is-selected" : ""
+                selected.some((v) => v.id === item.id) ? "is-selected" : ""
               }`}
               onClick={() => toggleItem(item)}
             >
-              {item}
-              {selected.includes(item)}
-            </li>
+              {item.name}
+            </button>
           ))}
         </ul>
       )}

@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
-import FilterIcon from "../ui/icons/FilterIcon";
 import { CategoriesAPI } from "../../api/category";
 import type { Category } from "../../types/category";
 import type { Author } from "../../types/author";
 import { AuthorsAPI } from "../../api/author";
+import MobileFilters from "./MobileFilters";
+import DesktopFilters from "./DesktopFilters";
 
-export default function Filters() {
+interface FiltersProps {
+  readonly type: "mobile" | "desktop";
+}
+
+export default function Filters({ type }: FiltersProps) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [authors, setAuthors] = useState<Author[]>([]);
   const [selectedFilters, setSelectedFilters] = useState<{ authors: string[]; categories: string[] }>({ authors: [], categories: [] });
@@ -32,42 +37,15 @@ export default function Filters() {
     }
   }
 
+  function handleDeviceType() {
+    if(type === "mobile") {
+      return <MobileFilters categories={categories} authors={authors} />;
+    } else {
+      return <DesktopFilters categories={categories} authors={authors} selected={selectedFilters} onToggle={handleToggle} />;
+    }
+  }
+
   return (
-    <div className="filters">
-      <h2 className="filters__title">
-        <FilterIcon />
-        Filters
-      </h2>
-
-      <div className="filters__group">
-        <h3>Category</h3>
-
-        {categories.map(({ id, name }: Category) => (
-          <button
-            key={id}
-            className={`filters__item ${selectedFilters.categories.includes(id) ? "is-selected" : ""}`}
-            onClick={() => handleToggle(id, "category")}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-
-      <div className="filters__group">
-        <h3>Authors</h3>
-
-        {authors.map(({ id, name }) => (
-          <button
-            key={id}
-            className={`filters__item ${selectedFilters.authors.includes(id) ? "is-selected" : ""}`}
-            onClick={() => handleToggle(id, "author")}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-
-      <button className="filters__btn w-full">Apply filters</button>
-    </div>
+    <>{handleDeviceType()}</>
   );
 }

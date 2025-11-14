@@ -11,6 +11,7 @@ export default function SearchBar() {
         <div className="search-input-container">
           <input type="text" placeholder="Search" />
         </div>
+
         <button className="search-button" onClick={() => setOverlayOpen(true)}>
           <SearchIcon />
         </button>
@@ -18,7 +19,6 @@ export default function SearchBar() {
 
       {overlayOpen && (
         <SearchOverlay
-          categories={["String1", "String2"]}
           onClose={() => setOverlayOpen(false)}
         />
       )}

@@ -3,23 +3,25 @@
 .search-bar {
   display: flex;
   align-items: center;
+  gap: 8px;
 
   background-color: vars.$gray-100;
   padding: 8px 8px 8px 16px;
-  gap: 8px;
-
   min-width: 536px;
   border-radius: 999px;
   box-shadow: 0px 3px 18.1px rgba(91, 123, 193, 0.29);
-
   transition: all 0.2s;
 
   &:hover {
     box-shadow: 0px 6px 35.8px rgba(91, 123, 193, 0.29);
   }
 
-  input {
+  .search-input-container {
+    display: flex;
     flex: 1;
+  }
+
+  input {
     height: 100%;
     font-size: 16px;
     border: none;
@@ -41,11 +43,24 @@
     border-radius: 999px;
 
     &:hover {
-      outline: 4px solid #02031826
+      outline: 4px solid #02031826;
     }
   }
 
   &:focus-within {
     outline: 1px solid vars.$teal-600;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-bar {
+    min-width: auto;
+    gap: 0;
+    input {
+      display: none;
+    }
+
+    padding: 0;
+    background-color: transparent;
   }
 }

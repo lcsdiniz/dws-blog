@@ -3,7 +3,6 @@
 header {
   background-color: vars.$gray-100;
   border-bottom: 1px solid vars.$gray-300;
-  height: 88px;
 
   display: flex;
   justify-content: space-between;
@@ -13,5 +12,11 @@ header {
 
   img {
     display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 20px 16px;
   }
 }

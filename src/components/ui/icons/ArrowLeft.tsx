@@ -1,3 +1,8 @@
+interface ArrowLeft {
+  color?: string;
+  size?: number;
+}
+
 const ArrowLeft = ({ size = 16, color = "#D31450" }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"

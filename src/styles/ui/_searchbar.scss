@@ -64,3 +64,86 @@
     background-color: transparent;
   }
 }
+
+.mobile-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &__backdrop {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  &__content {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    background: vars.$gray-100;
+    min-height: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateY(100%);
+    animation: slideUp 0.3s forwards;
+  }
+
+  &__header {
+    border-bottom: 1px solid vars.$gray-200;
+    padding: 24px 16px 16px;
+  }
+
+  &__searchbar {
+    display: flex;
+    gap: 8px;
+
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid vars.$teal-600;
+    font-size: 16px;
+    outline: none;
+    align-items: center;
+
+    input {
+      background: transparent;
+      border: 0;
+      font-size: 16px;
+      flex: 1;
+    }
+
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  &__categories {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+
+    li {
+      font-size: 14px;
+    }
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-search-overlay {
+    display: none;
+  }
+}

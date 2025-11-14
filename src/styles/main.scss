@@ -2,7 +2,9 @@
 
 @use './layout/filters';
 @use './layout/header';
+@use './layout/posts';
 
 @use './ui/searchbar';
+@use './ui/card';
 
 @use './pages/home';

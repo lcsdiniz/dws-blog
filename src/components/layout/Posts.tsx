@@ -12,8 +12,8 @@ export default function Posts() {
     }))
   
   return (
-      <div className="col-span-3">
-        <div className="grid grid-cols-3 gap-[24px]">
+      <div className="posts">
+        <div className="posts__grid">
           {POSTS.map(({ id, date, lastname, title, description, categories }) => (
             <Card
               key={id}

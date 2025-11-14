@@ -1,0 +1,74 @@
+@use "../core/variables" as *;
+
+.card {
+  text-decoration: none;
+  display: block;
+
+  &__container {
+    max-width: 514px;
+    background-color: $gray-100;
+    border-radius: 16px;
+    box-shadow: 0px 3px 18.1px 0px rgba($blue-400, 0.29);
+    cursor: pointer;
+  }
+
+  &__image {
+    width: 100%;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    display: block;
+  }
+
+  &__body {
+    padding: 16px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: $gray-600;
+  }
+
+  &__dot {
+    width: 5px;
+    height: 5px;
+    background-color: $pink-600;
+    border-radius: 50%;
+  }
+
+  &__content {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    max-height: 114px;
+    overflow: hidden;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: $navy-900;
+    margin-bottom: 8px;
+  }
+
+  &__description {
+    font-size: 14px;
+    color: $gray-700;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  &__tag {
+    background-color: $gray-200;
+    color: $gray-600;
+    padding: 8px 12px;
+    border-radius: 42px;
+    font-weight: 600;
+    display: inline-block;
+  }
+}

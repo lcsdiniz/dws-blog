@@ -5,8 +5,13 @@ function App() {
 
   return (
     <>
-      <Header />
-      <AppRoutes />
+      <div className="page-background">
+        <div className="blur-bottom" />
+      </div>
+      <div className="app-content">
+        <Header />
+        <AppRoutes />
+      </div>
     </>
   )
 }

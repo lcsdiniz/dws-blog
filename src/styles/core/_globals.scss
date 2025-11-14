@@ -8,6 +8,63 @@ h1, h2, h3, h4, h5, h6, span, button {
 
 body {
   font-family: vars.$font-sans;
-  background-color: white;
+  background-color: vars.$gray-100;
   color: vars.$gray-700;
+}
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none; 
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 1294px;
+    height: 1294px;
+    filter: blur(200px);
+    opacity: 0.6;
+    border-radius: 50%;
+    z-index: -1;
+  }
+
+  &::before {
+    background: radial-gradient(50% 50% at 50% 50%, #EF4C84 0%, rgba(240, 240, 242, 0) 100%);
+    backdrop-filter: blur(50px);
+    width: 1022px;
+    height: 1022px;
+    opacity: 0.4;
+    top: -165px;
+    left: 751px;
+  }
+
+  &::after {
+    background: radial-gradient(50% 50% at 50% 50%, #00BFC1 0%, rgba(240, 240, 242, 0) 100%);
+    opacity: 0.3;
+    top: 346px;
+    left: -733px;
+  }
+
+  .blur-bottom {
+    content: "";
+    position: absolute;
+    bottom: -300px;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%, #3559AA 17.5%, rgba(240, 240, 242, 0) 100%);
+    filter: blur(250px);
+    border-radius: 50%;
+    backdrop-filter: blur(68.0999984741211px);
+    width: 1625px;
+    height: 1625px;
+    opacity: 0.4;
+    top: 1175px;
+    left: 297px;
+  }
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
 }

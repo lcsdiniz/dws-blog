@@ -1,7 +1,6 @@
 @use '../core/variables' as vars;
 
 .home {
-  background-color: vars.$gray-100;
   padding: 2rem 56px;
 
   &__header {
@@ -21,6 +20,7 @@
 .page-title {
   font-size: 36px;
   font-weight: 700;
+  color: vars.$navy-900
 }
 
 .mobile_filter {

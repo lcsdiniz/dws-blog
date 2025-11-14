@@ -1,7 +1,6 @@
 @use '../core/variables' as vars;
 
 header {
-  background-color: vars.$gray-100;
   border-bottom: 1px solid vars.$gray-300;
 
   display: flex;

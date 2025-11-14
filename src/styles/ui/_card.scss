@@ -3,7 +3,8 @@
 .card {
   text-decoration: none;
   display: block;
-
+  width: 100%;
+  
   &__container {
     max-width: 514px;
     background-color: $gray-100;
@@ -43,6 +44,10 @@
     margin-bottom: 16px;
     max-height: 114px;
     overflow: hidden;
+    display: -webkit-box;
+    line-clamp: 4;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
   }
 
   &__title {

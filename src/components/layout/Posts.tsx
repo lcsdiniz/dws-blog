@@ -1,31 +1,31 @@
+import { useEffect, useState } from "react";
 import Card from "../ui/Card";
+import type { Post } from "../../types/post";
+import { PostsAPI } from "../../api/posts";
+import { formatDate } from "../../utils/formatDate";
 
 export default function Posts() {
-  const POSTS = [...new Array(6).keys()].map((value: number) => ({
-    id: value,
-    date: "Jan 20, 2024",
-    lastname: "Author Lastname",
-    title: value === 1 || value === 5 ? "This is the title of the article" : "This is the title of the article with two lines",
-    description:
-      "This is the title of the article with two lines Lorem ipsum dolor sit amet consectetur. Donec sed faucibus sit id viverra. Etiam donec feugiat tellus etiam. Nulla turpis cras leo lacus pulvinar arcu. Sed viverra mattis id vivamus sed lacus sit sagittis sit.",
-    categories: ["Category 1", "Category 2"],
-    }))
-  
+  const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    PostsAPI.getAll().then(setPosts).catch(console.error);
+  }, []);
+
   return (
-      <div className="posts">
-        <div className="posts__grid">
-          {POSTS.map(({ id, date, lastname, title, description, categories }) => (
-            <Card
-              key={id}
-              id={id}
-              date={date}
-              lastname={lastname}
-              title={title}
-              description={description}
-              categories={categories}
-            />
-          ))}
-        </div>
+    <div className="posts">
+      <div className="posts__grid">
+        {posts.map((post: Post) => (
+          <Card
+            key={post.id}
+            id={post.id}
+            date={formatDate(post.updatedAt)}
+            name={post.author.name}
+            title={post.title}
+            content={post.content}
+            categories={post.categories}
+          />
+        ))}
       </div>
-  )
+    </div>
+  );
 }

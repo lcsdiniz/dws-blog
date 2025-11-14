@@ -1,20 +1,21 @@
 import { Link } from "react-router-dom";
+import type { Category } from "../../types/category";
 
 interface CardProps {
-  readonly id: number;
+  readonly id: string;
   readonly date: string;
-  readonly lastname: string;
+  readonly name: string;
   readonly title: string;
-  readonly description: string;
-  readonly categories: string[];
+  readonly content: string;
+  readonly categories: Category[];
 }
 
 export default function Card({
   id,
   date,
-  lastname,
+  name,
   title,
-  description,
+  content,
   categories,
 }: CardProps) {
   return (
@@ -26,18 +27,18 @@ export default function Card({
           <div className="card__meta">
             {date}
             <div className="card__dot"></div>
-            {lastname}
+            {name}
           </div>
 
           <div className="card__content">
             <h2 className="card__title">{title}</h2>
-            <p className="card__description">{description}</p>
+            <p className="card__description">{content}</p>
           </div>
 
           <div className="card__tags">
             {categories.map((category) => (
-              <div key={category} className="card__tag">
-                {category}
+              <div key={category.id} className="card__tag">
+                {category.name}
               </div>
             ))}
           </div>

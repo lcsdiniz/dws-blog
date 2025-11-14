@@ -6,6 +6,7 @@ interface CardProps {
   readonly date: string;
   readonly name: string;
   readonly title: string;
+  readonly thumbnail: string;
   readonly content: string;
   readonly categories: Category[];
 }
@@ -15,13 +16,14 @@ export default function Card({
   date,
   name,
   title,
+  thumbnail,
   content,
   categories,
 }: CardProps) {
   return (
     <Link to={`/post/${id}`} className="card">
       <div className="card__container">
-        <img className="card__image" src="/post-image.jpg" alt="Post" />
+        <img className="card__image" src={thumbnail} alt="Post" />
 
         <div className="card__body">
           <div className="card__meta">

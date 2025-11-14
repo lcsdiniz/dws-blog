@@ -21,6 +21,7 @@ export default function Posts() {
             date={formatDate(post.updatedAt)}
             name={post.author.name}
             title={post.title}
+            thumbnail={post.thumbnail_url}
             content={post.content}
             categories={post.categories}
           />

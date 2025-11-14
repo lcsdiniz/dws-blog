@@ -4,42 +4,41 @@ import ArrowLeft from "../components/ui/icons/ArrowLeft";
 
 export default function Post() {
   return (
-    <div className="grid grid-cols-12 gap-4 mt-10">
-      <div className="col-span-2 mx-auto">
+    <div className="post">
+      <div className="post__back">
         <Link to="/">
-          <button className="flex items-center gap-3 px-4 py-3 text-pink-600 font-bold text-base rounded-[54px] border-[1px] border-b-pink-600 hover:bg-pink-100 transition duration-200">
+          <button className="post__back-btn">
             <ArrowLeft />
             Back
           </button>
         </Link>
       </div>
 
-      <div className="col-span-8 p-12">
-        <h1 className="text-[56px] text-navy-900 font-bold leading-[100%] mb-6">
+      <div className="post__content">
+        <h1 className="post__title">
           This is the title of the article with two lines
         </h1>
 
-        <div className="border-b-[1px] border-b-gray-200">
-          <div className="flex items-center gap-4 mb-6">
-            <div>
+        <div className="post__article">
+          <div className="post__author">
+            <div className="post__author-img">
               <img src="/author.jpg" alt="Author" />
             </div>
-            <div>
-              <h3 className="text-base mb-1.5">
-                Written by:{" "}
-                <span className="text-base font-semibold">Dentusu</span>
+            <div className="post__author-info">
+              <h3>
+                Written by: <span className="post__author-name">Dentusu</span>
               </h3>
-              <h4 className="text-gray-600">Jan 20, 2024</h4>
+              <h4 className="post__date">Jan 20, 2024</h4>
             </div>
           </div>
 
           <img
-            className="w-full max-h-[383px] rounded-2xl"
+            className="post__image"
             src="/post-image.jpg"
             alt=""
           />
 
-          <div className="text-navy-900 text-base mt-6 mb-12 space-y-6">
+          <div className="post__text">
             <p>
               Lorem ipsum dolor sit amet consectetur. Sit ultrices tempus ut
               vulputate sit suscipit commodo elementum. Risus et proin turpis
@@ -97,22 +96,19 @@ export default function Post() {
           </div>
         </div>
 
-        <div className="">
-          <h2 className="text-navy-900 text-[36px] font-semibold mt-12 mb-6">
-            Latest articles
-          </h2>
+        <div className="post__latest">
+          <h2 className="post__latest-title">Latest articles</h2>
 
-          <div className="grid grid-cols-12 gap-6">
+          <div className="post__latest-grid">
             {[...new Array(3).keys()].map((id: number) => (
-              <div className="col-span-4" key={id}>
+              <div className="post__latest-item" key={id}>
                 <Card
-                  key={id}
                   id={id}
                   date={"Jan 20, 2024"}
                   lastname={"Author Lastname"}
                   title={"This is the title of the article with two lines"}
                   description={
-                    "Lorem ipsum dolor sit amet consectetur. Donec sed faucibus sit id viverra. Etiam donec feugiat tellus etiam. Nulla turpis cras leo lacus pulvinar arcu. Sed viverra mattis id vivamus sed lacus sit sagittis sit."
+                    "Lorem ipsum dolor sit amet consectetur. Donec sed faucibus sit id viverra. Etiam donec feugiat tellus etiam..."
                   }
                   categories={["Category 1", "Category 2"]}
                 />
@@ -122,7 +118,7 @@ export default function Post() {
         </div>
       </div>
 
-      <div className="col-span-2"></div>
+      <div className="post__sidebar"></div>
     </div>
   );
 }

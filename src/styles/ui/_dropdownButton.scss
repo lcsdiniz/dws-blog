@@ -1,0 +1,101 @@
+@use '../core/variables' as vars;
+
+.dropdown {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+
+    color: vars.$pink-600;
+    font-weight: 700;
+    font-size: 12px;
+
+    border-radius: 54px;
+    border: 1px solid vars.$pink-600;
+    background: none;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+
+    svg {
+      transition: transform 0.2s;
+    }
+
+    &:hover {
+      background-color: vars.$pink-100;
+    }
+  }
+
+  &__icon--open {
+    transform: rotate(180deg);
+  }
+
+  &__clear {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+
+    background: vars.$gray-100;
+    border-radius: 16px;
+    box-shadow: 0px 4px 29.6px 0px #5B7BC13D;
+
+    list-style: none;
+    padding: 16px;
+    margin: 0;
+    z-index: 200;
+
+    min-width: 314px;
+    overflow-y: auto;
+
+    animation: dropdownFade 0.2s ease;
+  }
+
+  &__item {
+    padding: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    color: vars.$gray-700;
+    cursor: pointer;
+    gap: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: background 0.2s;
+
+
+    &.is-selected {
+      color: vars.$pink-600;
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .dropdown {
+    display: none;
+  }
+}

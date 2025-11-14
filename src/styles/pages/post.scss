@@ -130,6 +130,10 @@
 
     &__back {
       display: block;
+
+      &-btn {
+        font-size: 12px;
+      }
     }
 
     &__image {

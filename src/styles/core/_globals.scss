@@ -2,6 +2,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
 
+h1, h2, h3, h4, h5, h6, span, button {
+  font-family: vars.$font-sans;
+}
+
 body {
   font-family: vars.$font-sans;
   background-color: white;

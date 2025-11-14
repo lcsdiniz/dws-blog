@@ -7,3 +7,11 @@
     gap: 24px;
   }
 }
+
+@media (max-width: 768px) {
+  .posts {
+    &__grid {
+      display: block;
+    }
+  }
+}

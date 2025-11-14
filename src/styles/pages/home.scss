@@ -23,6 +23,10 @@
   font-weight: 700;
 }
 
+.mobile_filter {
+  display: none;
+}
+
 .sort {
   display: flex;
   align-items: center;
@@ -49,27 +53,30 @@
     transition: all 0.2s ease-in-out;
 
     border-color: transparent;
+  }
+}
 
-    span {
-      transition: 0.2s;
+@media (max-width: 768px) {
+  .home {
+    padding: 16px;
+
+    .page-title {
+      display: none;
+    }
+    .mobile_control {
+      display: flex;
+      justify-content: space-between;
+      flex: 1;
+      flex-wrap: wrap;
     }
 
-    &:hover {
-      background-color: vars.$teal-600;
-      color: white;
-
-      span {
-        font-weight: 600;
-      }
-
-      svg {
-        color: white;
-      }
+    .mobile_filter {
+      display: flex;
+      gap: 8px;
     }
 
-    svg {
-      color: vars.$teal-600;
-      transition: color 0.2s;
+    &__content {
+      display: block;
     }
   }
 }

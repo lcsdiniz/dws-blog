@@ -72,3 +72,11 @@
     display: inline-block;
   }
 }
+
+@media (max-width: 768px) {
+  .card {
+    &__container {
+      max-width: 100%;
+    }
+  }
+}

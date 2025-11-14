@@ -53,6 +53,28 @@
     transition: all 0.2s ease-in-out;
 
     border-color: transparent;
+
+    span {
+      transition: 0.2s;
+    }
+
+    &:hover {
+      background-color: vars.$teal-600;
+      color: white;
+
+      span {
+        font-weight: 600;
+      }
+
+      svg {
+        color: white;
+      }
+    }
+
+    svg {
+      color: vars.$teal-600;
+      transition: color 0.2s;
+    }
   }
 }
 

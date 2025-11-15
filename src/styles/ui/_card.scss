@@ -14,7 +14,7 @@
   }
 
   &__image {
-    width: 100%;
+    max-width: 100%;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     display: block;
@@ -55,11 +55,13 @@
     font-weight: 700;
     color: $navy-900;
     margin-bottom: 8px;
+    line-height: 100%;
   }
 
   &__description {
     font-size: 14px;
     color: $gray-700;
+    line-height: 150%;
   }
 
   &__tags {

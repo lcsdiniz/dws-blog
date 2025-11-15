@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router";
 import { Link } from "react-router-dom";
 import Card from "../components/ui/Card";
@@ -6,17 +6,20 @@ import ArrowLeft from "../components/ui/icons/ArrowLeft";
 import type { Post } from "../types/post";
 import { PostsAPI } from "../api/posts";
 import { formatDate } from "../utils/formatDate";
+import { usePosts } from "../hooks/usePosts";
+import sortPostsByTime from "../utils/sortPostsByTime";
 
 export default function Post() {
   const [post, setPost] = useState<Post | null>(null);
-  const [posts, setPosts] = useState<Post[]>([]);
+
+  const { posts } = usePosts();
+  const sortedPosts = useMemo(() => sortPostsByTime(posts), [posts]);
 
   const params = useParams();
 
   useEffect(() => {
     if (!params.id) return;
     PostsAPI.getById(params.id).then(setPost).catch(console.error);
-    PostsAPI.getAll().then(posts => setPosts(posts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0,3))).catch(console.error);
   }, [params.id]);
 
   return (
@@ -62,13 +65,14 @@ export default function Post() {
             <h2 className="post__latest-title">Latest articles</h2>
 
             <div className="post__latest-grid">
-              {posts.map(({ id, createdAt, author, title, content, categories }: Post) => (
+              {sortedPosts.map(({ id, createdAt, author, title, thumbnail_url, content, categories }: Post) => (
                 <div className="post__latest-item" key={id}>
                   <Card
                     id={id}
                     date={formatDate(createdAt)}
                     name={author.name}
                     title={title}
+                    thumbnail={thumbnail_url}
                     content={content}
                     categories={categories}
                   />

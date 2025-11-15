@@ -34,10 +34,11 @@
 
       margin-bottom: 4px;
     }
+    margin-bottom: 16px;
   }
 
   &__item {
-    padding: 12px;
+    padding: 12px 8px;
     font-size: 14px;
     text-align: left;
 
@@ -65,7 +66,7 @@
     background-color: vars.$pink-600;
     color: white;
 
-    padding: 12px;
+    padding: 12px 8px;
     border-radius: 42px;
 
     font-size: 16px;

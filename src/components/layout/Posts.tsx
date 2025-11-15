@@ -1,20 +1,33 @@
-import { useEffect, useState } from "react";
 import Card from "../ui/Card";
-import type { Post } from "../../types/post";
-import { PostsAPI } from "../../api/posts";
+import { usePosts } from "../../hooks/usePosts";
 import { formatDate } from "../../utils/formatDate";
+import { useFilters } from "../../hooks/useFilters";
+import { useMemo } from "react";
 
 export default function Posts() {
-  const [posts, setPosts] = useState<Post[]>([]);
+  const { posts, loading } = usePosts();
+  const { filters } = useFilters();
 
-  useEffect(() => {
-    PostsAPI.getAll().then(setPosts).catch(console.error);
-  }, []);
+  const filteredPosts = useMemo(() => {
+    return posts.filter(post => {
+      const matchCategory =
+        filters.categories.length === 0 ||
+        post.categories.some(c => filters.categories.includes(c.id));
+
+      const matchAuthor =
+        filters.authors.length === 0 ||
+        filters.authors.includes(post.author.id);
+
+      return matchCategory && matchAuthor;
+    });
+  }, [posts, filters]);
+
+  if (loading) return <p>Loading...</p>;
 
   return (
     <div className="posts">
       <div className="posts__grid">
-        {posts.map((post: Post) => (
+        {filteredPosts.map(post => (
           <Card
             key={post.id}
             id={post.id}

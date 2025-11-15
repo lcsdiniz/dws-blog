@@ -6,10 +6,12 @@ interface DesktopFiltersProps {
   readonly categories: Category[];
   readonly authors: Author[];
   readonly selected: { authors: string[]; categories: string[] };
-  readonly onToggle: (id: string, type: "category" | "author") => void;
+  readonly onToggleCategory: (id: string) => void;
+  readonly onToggleAuthor: (id: string) => void;
+  readonly onApply: () => void;
 }
 
-export default function DesktopFilters({ categories, authors, selected, onToggle }: DesktopFiltersProps) {
+export default function DesktopFilters({ categories, authors, selected, onToggleCategory, onToggleAuthor, onApply }: DesktopFiltersProps) {
 
   return (
     <div className="filters">
@@ -25,7 +27,7 @@ export default function DesktopFilters({ categories, authors, selected, onToggle
           <button
             key={id}
             className={`filters__item ${selected.categories.includes(id) ? "is-selected" : ""}`}
-            onClick={() => onToggle(id, "category")}
+            onClick={() => onToggleCategory(id)}
           >
             {name}
           </button>
@@ -39,14 +41,16 @@ export default function DesktopFilters({ categories, authors, selected, onToggle
           <button
             key={id}
             className={`filters__item ${selected.authors.includes(id) ? "is-selected" : ""}`}
-            onClick={() => onToggle(id, "author")}
+            onClick={() => onToggleAuthor(id)}
           >
             {name}
           </button>
         ))}
       </div>
 
-      <button className="filters__btn w-full">Apply filters</button>
+      <button className="filters__btn w-full" onClick={onApply}>
+        Apply filters
+      </button>
     </div>
   );
 }

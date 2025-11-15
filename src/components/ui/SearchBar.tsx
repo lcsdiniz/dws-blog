@@ -9,7 +9,7 @@ export default function SearchBar() {
     <>
       <div className="search-bar">
         <div className="search-input-container">
-          <input type="text" placeholder="Search" />
+          <input name="search" type="text" placeholder="Search" />
         </div>
 
         <button className="search-button" onClick={() => setOverlayOpen(true)}>

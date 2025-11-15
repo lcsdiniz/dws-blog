@@ -22,21 +22,20 @@
     width: 1022px;
     height: 1022px;
     opacity: 0.4;
-    top: -165px;
-    left: 751px;
+    top: -15%;
+    left: 52%;
   }
 
   &::after {
     background: radial-gradient(50% 50% at 50% 50%, #00BFC1 0%, rgba(240, 240, 242, 0) 100%);
     opacity: 0.3;
-    top: 346px;
-    left: -733px;
+    top: 31%;
+    left: -51%;
   }
 
   .blur-bottom {
     content: "";
     position: absolute;
-    bottom: -300px;
     transform: translateX(-50%);
     background: radial-gradient(50% 50% at 50% 50%, #3559AA 17.5%, rgba(240, 240, 242, 0) 100%);
     filter: blur(250px);
@@ -45,7 +44,7 @@
     width: 1625px;
     height: 1625px;
     opacity: 0.4;
-    top: 1175px;
-    left: 297px;
+    top: 52%;
+    left: 79%;
   }
 }

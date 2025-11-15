@@ -1,73 +1,114 @@
-# React + TypeScript + Vite
+# 📖 DWS Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![Author](https://img.shields.io/badge/author-lcsdiniz-6DB33F)](https://www.linkedin.com/in/lcsdiniz/)  
+[![Tech](https://img.shields.io/badge/tech-React+TypeScript+SCSS-6DB33F)](#)  
+[![Status](https://img.shields.io/badge/status-challenge--solution-6DB33F)](#)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ℹ️ Overview
 
-## React Compiler
+**DWS Blog** is a fully responsive blog application built as part of the **DWS Frontend Technical Challenge**.  
+The goal of the project is to deliver a **pixel-perfect**, **mobile-first**, and **well-structured** solution using pure **React + TypeScript + SCSS**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The application includes:
 
-## Expanding the ESLint configuration
+- A homepage that lists all blog posts  
+- A post details page  
+- Global filter management using React Context  
+- Clean architecture with reusable components and hooks  
+- Data fetched directly from the official DWS API  
+- Custom styling built entirely with SCSS
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🎯 Challenge Summary
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+This project was developed according to the challenge requirements:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- ✔️ Pure **React**  
+- ✔️ **Mobile-first** UI development  
+- ✔️ **Pixel-perfect** fidelity to the provided design  
+- ✔️ **No UI libraries**   
+- ✔️ Global state management (Context API)  
+- ✔️ Clean code, modularization, and reusable components  
+- ✔️ Real API integration with Posts, Authors, and Categories  
+
+---
+
+## 🛠 Technologies
+
+- **React 18 + Vite** – fast development environment  
+- **TypeScript** – strict typing and better DX  
+- **SCSS** – modular, scalable styling without external UI libs  
+- **React Context API** – lightweight global state handling  
+- **React Router DOM** – routing between pages    
+
+---
+
+## 🧩 Features
+
+### 📌 Posts List  
+- Fetches posts directly from the DWS API  
+- Displays thumbnail, title, author, date, and categories  
+- Applies global filters from context  
+- Fully responsive grid layout  
+
+### 🔍 Global Filters (Context API)  
+- Filter by **categories**  
+- Filter by **authors**  
+- Changes are stored in context  
+- Filtering is only applied when the user clicks **Apply Filters**  
+- Supports both mobile and desktop filter components  
+
+### 📰 Post Details Page  
+- Fetches and displays a single post by ID  
+- Shows author information, categories, and formatted date  
+- Structured layout matching the design specification  
+- Responsive typography and spacing  
+
+---
+
+## 🌐 API Endpoints
+
+Base URL: `https://tech-test-backend.dwsbrazil.io/`
+
+```
+GET /posts
+GET /posts/{id}
+
+GET /authors
+GET /authors/{id}
+
+GET /categories
+GET /categories/{id}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Requirements
+- Node.js 18+
+- npm or yarn
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Install & Run
+
+```bash
+# Clone the repository
+git clone https://github.com/lcsdiniz/dws-blog.git
+
+cd dws-blog
+
+# Install dependencies
+npm install
+# or
+yarn install
+
+# Start development server
+npm run dev
+# or
+yarn dev
 ```
+
+Visit **http://localhost:5173** in your browser.
+
+---
